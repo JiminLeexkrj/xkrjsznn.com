@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectNameForm } from "@/components/study/ProjectNameForm";
+import { WingFill } from "@/components/study/WingFill";
 import { requireOwner } from "@/lib/auth";
 import { listProjects } from "@/lib/study";
 import { createProject } from "./actions";
 
 export const metadata: Metadata = { title: "공부" };
+
+// Tailwind가 찾을 수 있도록 클래스 이름을 통째로 적는다
+const SM_FILL = ["sm:hidden", "sm:flex sm:col-span-1"];
+const LG_FILL = ["lg:hidden", "lg:flex lg:col-span-1", "lg:flex lg:col-span-2"];
+
+/** 프로젝트가 n개일 때 마지막 줄의 빈칸을 덮는 클래스. 한 칸짜리 좁은 화면에서는 빈칸이 없다. */
+const fillerSpan = (n: number) => `${SM_FILL[(2 - (n % 2)) % 2]} ${LG_FILL[(3 - (n % 3)) % 3]}`;
 
 export default async function StudyPage() {
   await requireOwner();
@@ -44,6 +52,10 @@ export default async function StudyPage() {
                 </Link>
               </li>
             ))}
+            {/* 마지막 줄이 덜 찼으면 남은 칸을 날개로 채운다. 한 줄에 2칸, 3칸일 때 남는 칸 수가 다르다. */}
+            <li aria-hidden className={`hidden items-center justify-center bg-void p-4 ${fillerSpan(projects.length)}`}>
+              <WingFill />
+            </li>
           </ul>
         ) : (
           <p className="mt-4 font-ko text-ash">아직 프로젝트가 없습니다. 위에서 과목 이름으로 하나 만들어 보세요.</p>

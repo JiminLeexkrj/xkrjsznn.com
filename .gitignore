@@ -43,3 +43,6 @@ next-env.d.ts
 
 # 크롬 확장 묶음 (원본은 C:\KuLmsPlus\extension)
 /KU-LMS-Plus.zip
+
+# 첫 화면 그림을 고칠 때만 쓰는 확인용 페이지 (npm run art -- --preview)
+/public/landing/_preview*.html
