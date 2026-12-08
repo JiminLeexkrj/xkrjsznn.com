@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Hahmlet, UnifrakturCook } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
 // 영문 본문과 디스플레이. 폭(wdth) 축을 장체부터 평체까지 쓴다.
@@ -21,6 +22,13 @@ const unifraktur = UnifrakturCook({
   subsets: ["latin"],
 });
 
+// 부클릿 트랙리스트의 블랙레터. Dieter Steffmann의 Old London (dafont, 100% Free)
+const oldLondon = localFont({
+  src: "./fonts/OldLondon.ttf",
+  variable: "--font-old-london",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Jimin Lukas Lee / xkrjsznn",
@@ -34,7 +42,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const fonts = [archivo, hahmlet, unifraktur].map((f) => f.variable).join(" ");
+  const fonts = [archivo, hahmlet, unifraktur, oldLondon].map((f) => f.variable).join(" ");
   return (
     <html lang="ko" className={`${fonts} antialiased`}>
       <body>{children}</body>

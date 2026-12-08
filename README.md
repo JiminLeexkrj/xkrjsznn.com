@@ -7,7 +7,7 @@
 ```
 src/
   app/
-    page.tsx              공개 페이지 (정적)
+    page.tsx              공개 첫 화면 (정적). 스크롤하면 열리는 CD 케이스
     login/                주인 로그인 (GitHub)
     auth/callback/        GitHub에서 돌아오는 곳. 주인이 아니면 바로 로그아웃
     me/                   주인만 쓰는 공간
@@ -20,7 +20,8 @@ src/
     api/study/explain/    PDF 한 페이지의 해설을 OpenAI로 쓰고 저장한다
   components/me/          내 공간의 화면 조각
   components/study/       공부 공간의 화면 조각. StudyViewer가 PDF와 해설을 나란히 보여 준다
-  content/                공개 페이지의 내용. 프로젝트와 수상은 여기에 추가한다
+  components/case/        첫 화면의 CD 케이스와, 키보드로 login을 치면 여는 로그인 입구
+  content/seasons.ts      CD 시즌 발매 목록(S26-2, S27-1 …). 마지막 항목이 지금 시즌의 CD와 카탈로그 번호
   lib/
     auth.ts               주인인지 확인한다 (requireOwner)
     events.ts             일정 읽기 (서버 전용)
